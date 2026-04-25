@@ -28,10 +28,13 @@ const Config = {
     maxInk: 1000,
     lineThickness: 6,
     gravity: 1.0,
-    ballFriction: 0.05,
-    ballRestitution: 0.6,
-    lineFriction: 0.3,
-    lineRestitution: 0.4
+    ballFriction: 0.005,
+    ballFrictionAir: 0.001,
+    ballFrictionStatic: 0.01,
+    ballRestitution: 0.8,
+    lineFriction: 0.02,
+    lineFrictionStatic: 0.05,
+    lineRestitution: 0.5
 };
 
 // 关卡数据
@@ -144,7 +147,13 @@ class BallCoupleGame {
             Config.canvasHeight + 50,
             Config.canvasWidth,
             100,
-            { isStatic: true, label: 'ground' }
+            { 
+                isStatic: true, 
+                label: 'ground',
+                friction: Config.lineFriction,
+                frictionStatic: Config.lineFrictionStatic,
+                restitution: Config.lineRestitution
+            }
         );
         
         const leftWall = Bodies.rectangle(
@@ -152,7 +161,13 @@ class BallCoupleGame {
             Config.canvasHeight / 2,
             100,
             Config.canvasHeight,
-            { isStatic: true, label: 'wall' }
+            { 
+                isStatic: true, 
+                label: 'wall',
+                friction: Config.lineFriction,
+                frictionStatic: Config.lineFrictionStatic,
+                restitution: Config.lineRestitution
+            }
         );
         
         const rightWall = Bodies.rectangle(
@@ -160,7 +175,13 @@ class BallCoupleGame {
             Config.canvasHeight / 2,
             100,
             Config.canvasHeight,
-            { isStatic: true, label: 'wall' }
+            { 
+                isStatic: true, 
+                label: 'wall',
+                friction: Config.lineFriction,
+                frictionStatic: Config.lineFrictionStatic,
+                restitution: Config.lineRestitution
+            }
         );
         
         const ceiling = Bodies.rectangle(
@@ -168,7 +189,13 @@ class BallCoupleGame {
             -50,
             Config.canvasWidth,
             100,
-            { isStatic: true, label: 'ceiling' }
+            { 
+                isStatic: true, 
+                label: 'ceiling',
+                friction: Config.lineFriction,
+                frictionStatic: Config.lineFrictionStatic,
+                restitution: Config.lineRestitution
+            }
         );
         
         World.add(this.world, [ground, leftWall, rightWall, ceiling]);
@@ -295,6 +322,7 @@ class BallCoupleGame {
                     isStatic: true,
                     angle: angle,
                     friction: Config.lineFriction,
+                    frictionStatic: Config.lineFrictionStatic,
                     restitution: Config.lineRestitution,
                     label: 'drawnLine',
                     render: {
@@ -334,6 +362,8 @@ class BallCoupleGame {
             {
                 isStatic: true,
                 friction: Config.ballFriction,
+                frictionAir: Config.ballFrictionAir,
+                frictionStatic: Config.ballFrictionStatic,
                 restitution: Config.ballRestitution,
                 density: 0.001,
                 label: 'blueBall'
@@ -347,6 +377,8 @@ class BallCoupleGame {
             {
                 isStatic: true,
                 friction: Config.ballFriction,
+                frictionAir: Config.ballFrictionAir,
+                frictionStatic: Config.ballFrictionStatic,
                 restitution: Config.ballRestitution,
                 density: 0.001,
                 label: 'pinkBall'
@@ -363,7 +395,10 @@ class BallCoupleGame {
                 {
                     isStatic: true,
                     angle: obs.angle * Math.PI / 180,
-                    label: 'obstacle'
+                    label: 'obstacle',
+                    friction: Config.lineFriction,
+                    frictionStatic: Config.lineFrictionStatic,
+                    restitution: Config.lineRestitution
                 }
             );
             this.obstacles.push(obstacle);
