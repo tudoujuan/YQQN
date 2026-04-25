@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>圆球情侣 - 物理益智游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        
+        <!-- 游戏UI -->
+        <div id="ui-overlay">
+            <div id="top-bar">
+                <div id="level-info">
+                    <span id="current-level">关卡: 1</span>
+                    <span id="ink-level">墨水: 100%</span>
+                </div>
+                <div id="controls">
+                    <button id="reset-btn">重置</button>
+                    <button id="start-btn">开始</button>
+                    <button id="next-btn" style="display:none;">下一关</button>
+                </div>
+            </div>
+            
+            <div id="game-message" style="display:none;"></div>
+        </div>
+        
+        <!-- 开始界面 -->
+        <div id="start-screen">
+            <h1>圆球情侣</h1>
+            <p>帮助蓝球和粉球重逢吧！</p>
+            <p>用鼠标绘制线条和结构，利用物理原理引导它们相遇</p>
+            <button id="play-btn">开始游戏</button>
+        </div>
+    </div>
+    
+    <!-- 引入Matter.js物理引擎 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
