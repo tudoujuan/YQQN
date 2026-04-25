@@ -28,13 +28,13 @@ const Config = {
     maxInk: 1000,
     lineThickness: 6,
     gravity: 1.0,
-    ballFriction: 0.005,
-    ballFrictionAir: 0.001,
-    ballFrictionStatic: 0.01,
-    ballRestitution: 0.8,
-    lineFriction: 0.02,
-    lineFrictionStatic: 0.05,
-    lineRestitution: 0.5
+    ballFriction: 0.0005,
+    ballFrictionAir: 0.0001,
+    ballFrictionStatic: 0.001,
+    ballRestitution: 0.9,
+    lineFriction: 0.002,
+    lineFrictionStatic: 0.005,
+    lineRestitution: 0.6
 };
 
 // 关卡数据
